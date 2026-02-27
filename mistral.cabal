@@ -1,0 +1,101 @@
+cabal-version:      2.4
+name:               mistral
+version:            0.1.0
+synopsis:           Servant bindings to the Mistral AI API
+description:        This package provides comprehensive and type-safe bindings
+                    to the Mistral AI API, providing both a Servant interface and
+                    non-Servant interface for convenience.
+                    .
+                    Browse the "Mistral.V1" module, which is the intended
+                    package entrypoint.
+license:            BSD-3-Clause
+author:             rsoeldner
+category:           AI, API, Web
+build-type:         Simple
+
+library
+    default-language:   Haskell2010
+    hs-source-dirs:     src
+    build-depends:      base >=4.15.0.0 && < 5
+                      , aeson
+                      , bytestring
+                      , containers
+                      , filepath
+                      , http-api-data
+                      , http-client
+                      , http-client-tls
+                      , http-types
+                      , servant
+                      , servant-multipart-api
+                      , servant-client
+                      , servant-multipart-client
+                      , text
+                      , time
+                      , vector
+    exposed-modules:    Mistral.V1
+                        Mistral.V1.Chat.Completions
+                        Mistral.V1.Chat.Completions.Stream
+                        Mistral.V1.ContentChunk
+                        Mistral.V1.DeletionStatus
+                        Mistral.V1.ListOf
+                        Mistral.V1.Message
+                        Mistral.V1.Models
+                        Mistral.V1.ResponseFormat
+                        Mistral.V1.Tool
+                        Mistral.V1.ToolCall
+                        Mistral.V1.ToolChoice
+                        Mistral.V1.UsageInfo
+                        Mistral.V1.FIM.Completions
+                        Mistral.V1.Embeddings
+                        Mistral.V1.Agents.Completions
+                        Mistral.V1.Moderations
+                        Mistral.V1.Classifications
+                        Mistral.V1.Files
+                        Mistral.V1.OCR
+                        Mistral.V1.FineTuning.Jobs
+                        Mistral.V1.FineTuning.Models
+                        Mistral.V1.Batch.Jobs
+                        Mistral.V1.Audio.Transcriptions
+    other-modules:      Mistral.Prelude
+    default-extensions: DataKinds
+                      , DeriveAnyClass
+                      , DeriveGeneric
+                      , DerivingStrategies
+                      , DuplicateRecordFields
+                      , FlexibleInstances
+                      , GeneralizedNewtypeDeriving
+                      , OverloadedLists
+                      , OverloadedStrings
+                      , RecordWildCards
+                      , MultiParamTypeClasses
+                      , NamedFieldPuns
+                      , StrictData
+                      , TypeApplications
+                      , TypeOperators
+                      , ViewPatterns
+    ghc-options:        -Wall
+
+test-suite hspec
+    default-language: Haskell2010
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   tests
+    main-is:          Main.hs
+    build-depends:    base
+                    , aeson
+                    , http-client
+                    , http-client-tls
+                    , mistral
+                    , servant-client
+                    , hspec
+                    , text
+                    , vector
+    ghc-options:      -Wall -Wno-ambiguous-fields
+
+executable mistral-example
+    default-language: Haskell2010
+    hs-source-dirs:   examples/mistral-example
+    main-is:          Main.hs
+    build-depends:    base
+                    , mistral
+                    , text
+    ghc-options:      -Wall

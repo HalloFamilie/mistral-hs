@@ -1,0 +1,16 @@
+dist-newstyle/
+.cabal-sandbox/
+cabal.sandbox.config
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+*.chi
+*.chs.h
+.ghc.environment.*
+cabal.project.local
+cabal.project.local~
+.HTF/
+.hpc
+.hsenv
+result
